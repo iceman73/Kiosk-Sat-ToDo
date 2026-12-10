@@ -1,4 +1,4 @@
-package net.thestockers.kiosk;
+package io.github.iceman73.kiosk;
 import me.jxl.kiosk.plugins.KioskPlugin;
 import me.jxl.kiosk.plugins.PluginHost;
 import java.util.*;
