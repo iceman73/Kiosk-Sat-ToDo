@@ -1,0 +1,1103 @@
+{
+  "type": "column",
+  "children": [
+    {
+      "type": "text",
+      "text": "=str(data.supermarket.pending_count ?? 0) + \" remaining\"",
+      "size": 14,
+      "color": "skin.muted",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\""
+    },
+    {
+      "type": "text",
+      "text": "=data.supermarket.message ?? \"Connecting to Home Assistant…\"",
+      "size": 14,
+      "color": "skin.muted",
+      "visible": "= !(data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\")"
+    },
+    {
+      "type": "text",
+      "text": "All done!",
+      "size": 15,
+      "color": "skin.muted",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending_count ?? 0) == 0"
+    },
+    {
+      "type": "text",
+      "text": "Tap an item to mark it done.",
+      "size": 14,
+      "color": "skin.muted",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\""
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[0].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 0 && (data.supermarket.pending[0].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[0].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[1].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 1 && (data.supermarket.pending[1].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[1].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[2].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 2 && (data.supermarket.pending[2].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[2].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[3].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 3 && (data.supermarket.pending[3].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[3].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[4].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 4 && (data.supermarket.pending[4].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[4].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[5].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 5 && (data.supermarket.pending[5].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[5].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[6].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 6 && (data.supermarket.pending[6].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[6].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[7].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 7 && (data.supermarket.pending[7].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[7].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[8].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 8 && (data.supermarket.pending[8].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[8].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[9].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 9 && (data.supermarket.pending[9].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[9].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[10].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 10 && (data.supermarket.pending[10].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[10].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[11].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 11 && (data.supermarket.pending[11].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[11].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[12].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 12 && (data.supermarket.pending[12].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[12].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[13].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 13 && (data.supermarket.pending[13].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[13].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[14].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 14 && (data.supermarket.pending[14].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[14].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.pending[15].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending ?? []).length > 15 && (data.supermarket.pending[15].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.pending[15].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "More pending items are available in Home Assistant.",
+      "size": 13,
+      "color": "skin.muted",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.pending_count ?? 0) > 16"
+    },
+    {
+      "type": "text",
+      "text": "Completed — tap to restore",
+      "size": 15,
+      "color": "skin.muted",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.completed_count ?? 0) > 0"
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.completed[0].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.completed ?? []).length > 0 && (data.supermarket.completed[0].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.completed[0].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.completed[1].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.completed ?? []).length > 1 && (data.supermarket.completed[1].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.completed[1].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.completed[2].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.completed ?? []).length > 2 && (data.supermarket.completed[2].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.completed[2].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.completed[3].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.completed ?? []).length > 3 && (data.supermarket.completed[3].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.completed[3].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.completed[4].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.completed ?? []).length > 4 && (data.supermarket.completed[4].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.completed[4].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.completed[5].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.completed ?? []).length > 5 && (data.supermarket.completed[5].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.completed[5].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.completed[6].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.completed ?? []).length > 6 && (data.supermarket.completed[6].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.completed[6].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.completed[7].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.completed ?? []).length > 7 && (data.supermarket.completed[7].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.completed[7].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.completed[8].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.completed ?? []).length > 8 && (data.supermarket.completed[8].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.completed[8].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#4F9574",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.supermarket.completed[9].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.completed ?? []).length > 9 && (data.supermarket.completed[9].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.supermarket"
+        },
+        "data": {
+          "item": "=data.supermarket.completed[9].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "More completed items are available in Home Assistant.",
+      "size": 13,
+      "color": "skin.muted",
+      "visible": "=data.supermarket.ready == true && state(\"todo.supermarket\") != \"unavailable\" && state(\"todo.supermarket\") != \"unknown\" && (data.supermarket.completed_count ?? 0) > 10"
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:plus-circle-outline",
+            "color": "#4F9574",
+            "size": 18
+          },
+          {
+            "type": "text",
+            "text": "Add / manage",
+            "size": 14,
+            "flex": 1,
+            "weight": "medium"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "tap": {
+        "action": "url",
+        "url_path": "https://ha.thestockers.net/todo?entity_id=todo.supermarket"
+      }
+    }
+  ],
+  "gap": 6,
+  "align": "stretch",
+  "tap": {
+    "action": "none"
+  }
+}

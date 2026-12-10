@@ -1,0 +1,1103 @@
+{
+  "type": "column",
+  "children": [
+    {
+      "type": "text",
+      "text": "=str(data.costco.pending_count ?? 0) + \" remaining\"",
+      "size": 14,
+      "color": "skin.muted",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\""
+    },
+    {
+      "type": "text",
+      "text": "=data.costco.message ?? \"Connecting to Home Assistant…\"",
+      "size": 14,
+      "color": "skin.muted",
+      "visible": "= !(data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\")"
+    },
+    {
+      "type": "text",
+      "text": "All done!",
+      "size": 15,
+      "color": "skin.muted",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending_count ?? 0) == 0"
+    },
+    {
+      "type": "text",
+      "text": "Tap an item to mark it done.",
+      "size": 14,
+      "color": "skin.muted",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\""
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[0].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 0 && (data.costco.pending[0].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[0].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[1].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 1 && (data.costco.pending[1].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[1].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[2].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 2 && (data.costco.pending[2].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[2].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[3].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 3 && (data.costco.pending[3].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[3].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[4].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 4 && (data.costco.pending[4].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[4].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[5].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 5 && (data.costco.pending[5].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[5].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[6].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 6 && (data.costco.pending[6].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[6].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[7].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 7 && (data.costco.pending[7].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[7].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[8].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 8 && (data.costco.pending[8].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[8].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[9].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 9 && (data.costco.pending[9].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[9].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[10].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 10 && (data.costco.pending[10].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[10].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[11].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 11 && (data.costco.pending[11].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[11].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[12].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 12 && (data.costco.pending[12].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[12].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[13].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 13 && (data.costco.pending[13].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[13].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[14].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 14 && (data.costco.pending[14].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[14].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.pending[15].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.text"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending ?? []).length > 15 && (data.costco.pending[15].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.pending[15].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "More pending items are available in Home Assistant.",
+      "size": 13,
+      "color": "skin.muted",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.pending_count ?? 0) > 16"
+    },
+    {
+      "type": "text",
+      "text": "Completed — tap to restore",
+      "size": 15,
+      "color": "skin.muted",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.completed_count ?? 0) > 0"
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.completed[0].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.completed ?? []).length > 0 && (data.costco.completed[0].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.completed[0].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.completed[1].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.completed ?? []).length > 1 && (data.costco.completed[1].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.completed[1].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.completed[2].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.completed ?? []).length > 2 && (data.costco.completed[2].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.completed[2].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.completed[3].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.completed ?? []).length > 3 && (data.costco.completed[3].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.completed[3].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.completed[4].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.completed ?? []).length > 4 && (data.costco.completed[4].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.completed[4].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.completed[5].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.completed ?? []).length > 5 && (data.costco.completed[5].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.completed[5].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.completed[6].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.completed ?? []).length > 6 && (data.costco.completed[6].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.completed[6].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.completed[7].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.completed ?? []).length > 7 && (data.costco.completed[7].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.completed[7].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.completed[8].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.completed ?? []).length > 8 && (data.costco.completed[8].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.completed[8].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "#D71920",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.costco.completed[9].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "max_lines": 1,
+            "color": "skin.muted"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.completed ?? []).length > 9 && (data.costco.completed[9].uid ?? \"\") != \"\"",
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "todo.bjs_costco"
+        },
+        "data": {
+          "item": "=data.costco.completed[9].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "More completed items are available in Home Assistant.",
+      "size": 13,
+      "color": "skin.muted",
+      "visible": "=data.costco.ready == true && state(\"todo.bjs_costco\") != \"unavailable\" && state(\"todo.bjs_costco\") != \"unknown\" && (data.costco.completed_count ?? 0) > 10"
+    },
+    {
+      "type": "box",
+      "child": {
+        "type": "row",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:plus-circle-outline",
+            "color": "#D71920",
+            "size": 18
+          },
+          {
+            "type": "text",
+            "text": "Add / manage",
+            "size": 14,
+            "flex": 1,
+            "weight": "medium"
+          }
+        ],
+        "gap": 8,
+        "align": "center"
+      },
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "tap": {
+        "action": "url",
+        "url_path": "https://ha.thestockers.net/todo?entity_id=todo.bjs_costco"
+      }
+    }
+  ],
+  "gap": 6,
+  "align": "stretch",
+  "tap": {
+    "action": "none"
+  }
+}
