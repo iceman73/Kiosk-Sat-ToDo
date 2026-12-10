@@ -1,0 +1,684 @@
+{
+  "type": "column",
+  "gap": 6,
+  "align": "stretch",
+  "children": [
+    {
+      "type": "row",
+      "gap": 8,
+      "align": "center",
+      "children": [
+        {
+          "type": "icon",
+          "icon": "=config.list_icon",
+          "color": "=config.accent ?? skin.primary",
+          "size": 24
+        },
+        {
+          "type": "text",
+          "text": "=(config.label ?? '') != '' ? config.label : (entity.name ?? 'To-do list')",
+          "size": 21,
+          "weight": "bold",
+          "flex": 1
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Select a to-do entity in card settings.",
+      "size": 14,
+      "color": "skin.muted",
+      "visible": "=(config.entity ?? '') == ''"
+    },
+    {
+      "type": "text",
+      "text": "=data.lists[config.entity].message ?? \"Waiting for list discovery…\"",
+      "size": 14,
+      "color": "skin.muted",
+      "visible": "=(config.entity ?? '') != '' && !(data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\")"
+    },
+    {
+      "type": "text",
+      "text": "=str(data.lists[config.entity].pending_count ?? 0) + \" remaining\"",
+      "size": 14,
+      "color": "skin.muted",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && config.show_count == true"
+    },
+    {
+      "type": "text",
+      "text": "All done!",
+      "size": 15,
+      "color": "skin.muted",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].pending_count ?? 0) == 0"
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].pending ?? []).length > 0 && (data.lists[config.entity].pending[0].uid ?? \"\") != \"\" && 0 < config.max_items",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].pending[0].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.text",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].pending[0].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].pending ?? []).length > 1 && (data.lists[config.entity].pending[1].uid ?? \"\") != \"\" && 1 < config.max_items",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].pending[1].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.text",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].pending[1].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].pending ?? []).length > 2 && (data.lists[config.entity].pending[2].uid ?? \"\") != \"\" && 2 < config.max_items",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].pending[2].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.text",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].pending[2].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].pending ?? []).length > 3 && (data.lists[config.entity].pending[3].uid ?? \"\") != \"\" && 3 < config.max_items",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].pending[3].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.text",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].pending[3].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].pending ?? []).length > 4 && (data.lists[config.entity].pending[4].uid ?? \"\") != \"\" && 4 < config.max_items",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].pending[4].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.text",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].pending[4].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].pending ?? []).length > 5 && (data.lists[config.entity].pending[5].uid ?? \"\") != \"\" && 5 < config.max_items",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].pending[5].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.text",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].pending[5].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].pending ?? []).length > 6 && (data.lists[config.entity].pending[6].uid ?? \"\") != \"\" && 6 < config.max_items",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].pending[6].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.text",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].pending[6].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].pending ?? []).length > 7 && (data.lists[config.entity].pending[7].uid ?? \"\") != \"\" && 7 < config.max_items",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].pending[7].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.text",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].pending[7].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].pending ?? []).length > 8 && (data.lists[config.entity].pending[8].uid ?? \"\") != \"\" && 8 < config.max_items",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].pending[8].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.text",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].pending[8].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].pending ?? []).length > 9 && (data.lists[config.entity].pending[9].uid ?? \"\") != \"\" && 9 < config.max_items",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-blank-outline",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].pending[9].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.text",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].pending[9].uid",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "=\"+\" + str((data.lists[config.entity].pending_count ?? 0) - config.max_items) + \" more\"",
+      "size": 12,
+      "color": "skin.muted",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].pending_count ?? 0) > config.max_items"
+    },
+    {
+      "type": "text",
+      "text": "Completed",
+      "size": 14,
+      "color": "skin.muted",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && config.show_completed == true && (data.lists[config.entity].completed_count ?? 0) > 0"
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].completed ?? []).length > 0 && (data.lists[config.entity].completed[0].uid ?? \"\") != \"\" && 0 < config.max_items && config.show_completed == true",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].completed[0].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.muted",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].completed[0].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].completed ?? []).length > 1 && (data.lists[config.entity].completed[1].uid ?? \"\") != \"\" && 1 < config.max_items && config.show_completed == true",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].completed[1].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.muted",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].completed[1].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].completed ?? []).length > 2 && (data.lists[config.entity].completed[2].uid ?? \"\") != \"\" && 2 < config.max_items && config.show_completed == true",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].completed[2].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.muted",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].completed[2].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].completed ?? []).length > 3 && (data.lists[config.entity].completed[3].uid ?? \"\") != \"\" && 3 < config.max_items && config.show_completed == true",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].completed[3].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.muted",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].completed[3].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "visible": "=data.lists[config.entity].ready == true && state(config.entity) != \"unavailable\" && state(config.entity) != \"unknown\" && (data.lists[config.entity].completed ?? []).length > 4 && (data.lists[config.entity].completed[4].uid ?? \"\") != \"\" && 4 < config.max_items && config.show_completed == true",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:checkbox-marked",
+            "color": "=config.accent ?? skin.primary",
+            "size": 21
+          },
+          {
+            "type": "text",
+            "text": "=data.lists[config.entity].completed[4].summary ?? \"\"",
+            "size": 16,
+            "flex": 1,
+            "color": "skin.muted",
+            "max_lines": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "todo.update_item",
+        "target": {
+          "entity_id": "=config.entity"
+        },
+        "data": {
+          "item": "=data.lists[config.entity].completed[4].uid",
+          "status": "needs_action"
+        }
+      }
+    },
+    {
+      "type": "box",
+      "padding": 7,
+      "radius": 8,
+      "fill": "skin.box",
+      "child": {
+        "type": "row",
+        "gap": 8,
+        "children": [
+          {
+            "type": "icon",
+            "icon": "mdi:format-list-checks",
+            "color": "=config.accent ?? skin.primary",
+            "size": 18
+          },
+          {
+            "type": "text",
+            "text": "Open / undo",
+            "size": 14,
+            "flex": 1
+          }
+        ]
+      },
+      "tap": {
+        "action": "popup"
+      }
+    }
+  ],
+  "tap": {
+    "action": "none"
+  }
+}

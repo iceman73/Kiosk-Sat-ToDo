@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "stocker-direct-todo",
   "name": "Stocker Direct To-do",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.10",
   "description": "Native HA to-do subscriptions and interactive checklists, no helper sensors.",
@@ -17,21 +17,137 @@
   "dashboard": {
     "cards": [
       {
+        "key": "todo",
+        "name": "To-do List (Direct)",
+        "description": "Select any discovered HA to-do list in the card settings.",
+        "icon": "mdi:clipboard-list-outline",
+        "group": "controls",
+        "template": "cards/todo.json",
+        "size": {
+          "columns": 6,
+          "rows": 8
+        },
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "To-do list",
+            "domains": [
+              "todo"
+            ],
+            "default": ""
+          },
+          {
+            "key": "label",
+            "type": "text",
+            "name": "Display name",
+            "default": ""
+          },
+          {
+            "key": "list_icon",
+            "type": "icon",
+            "name": "Icon",
+            "default": "mdi:clipboard-list-outline"
+          },
+          {
+            "key": "accent",
+            "type": "color",
+            "name": "Accent color",
+            "default": "#648FC1"
+          },
+          {
+            "key": "max_items",
+            "type": "number",
+            "name": "Maximum visible items",
+            "min": 2,
+            "max": 10,
+            "step": 1,
+            "default": 4
+          },
+          {
+            "key": "show_completed",
+            "type": "switch",
+            "name": "Show completed items",
+            "default": false
+          },
+          {
+            "key": "show_count",
+            "type": "switch",
+            "name": "Show remaining count",
+            "default": true
+          }
+        ],
+        "popup": {
+          "template": "cards/todo-detail.json",
+          "name": "To-do list",
+          "icon": "mdi:clipboard-list-outline"
+        }
+      },
+      {
         "key": "costco",
         "name": "Costco Checklist (Direct)",
         "description": "Tap to complete items; open the list to restore completed items.",
         "icon": "mdi:cart-outline",
         "group": "controls",
-        "template": "cards/costco.json",
+        "template": "cards/todo.json",
         "size": {
           "columns": 6,
           "rows": 6
         },
-        "settings": [],
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "To-do list",
+            "domains": [
+              "todo"
+            ],
+            "default": "todo.bjs_costco"
+          },
+          {
+            "key": "label",
+            "type": "text",
+            "name": "Display name",
+            "default": "Costco"
+          },
+          {
+            "key": "list_icon",
+            "type": "icon",
+            "name": "Icon",
+            "default": "mdi:cart-outline"
+          },
+          {
+            "key": "accent",
+            "type": "color",
+            "name": "Accent color",
+            "default": "#D71920"
+          },
+          {
+            "key": "max_items",
+            "type": "number",
+            "name": "Maximum visible items",
+            "min": 2,
+            "max": 10,
+            "step": 1,
+            "default": 4
+          },
+          {
+            "key": "show_completed",
+            "type": "switch",
+            "name": "Show completed items",
+            "default": false
+          },
+          {
+            "key": "show_count",
+            "type": "switch",
+            "name": "Show remaining count",
+            "default": true
+          }
+        ],
         "popup": {
-          "template": "cards/costco-detail.json",
-          "name": "Costco",
-          "icon": "mdi:cart-outline"
+          "template": "cards/todo-detail.json",
+          "name": "To-do list",
+          "icon": "mdi:clipboard-list-outline"
         }
       },
       {
@@ -40,16 +156,65 @@
         "description": "Tap to complete items; open the list to restore completed items.",
         "icon": "mdi:basket-outline",
         "group": "controls",
-        "template": "cards/supermarket.json",
+        "template": "cards/todo.json",
         "size": {
           "columns": 6,
           "rows": 6
         },
-        "settings": [],
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "To-do list",
+            "domains": [
+              "todo"
+            ],
+            "default": "todo.supermarket"
+          },
+          {
+            "key": "label",
+            "type": "text",
+            "name": "Display name",
+            "default": "Supermarket"
+          },
+          {
+            "key": "list_icon",
+            "type": "icon",
+            "name": "Icon",
+            "default": "mdi:basket-outline"
+          },
+          {
+            "key": "accent",
+            "type": "color",
+            "name": "Accent color",
+            "default": "#4F9574"
+          },
+          {
+            "key": "max_items",
+            "type": "number",
+            "name": "Maximum visible items",
+            "min": 2,
+            "max": 10,
+            "step": 1,
+            "default": 4
+          },
+          {
+            "key": "show_completed",
+            "type": "switch",
+            "name": "Show completed items",
+            "default": false
+          },
+          {
+            "key": "show_count",
+            "type": "switch",
+            "name": "Show remaining count",
+            "default": true
+          }
+        ],
         "popup": {
-          "template": "cards/supermarket-detail.json",
-          "name": "Supermarket",
-          "icon": "mdi:basket-outline"
+          "template": "cards/todo-detail.json",
+          "name": "To-do list",
+          "icon": "mdi:clipboard-list-outline"
         }
       },
       {
@@ -58,16 +223,65 @@
         "description": "Tap to complete items; open the list to restore completed items.",
         "icon": "mdi:clipboard-check-outline",
         "group": "controls",
-        "template": "cards/reminders.json",
+        "template": "cards/todo.json",
         "size": {
           "columns": 12,
           "rows": 6
         },
-        "settings": [],
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "To-do list",
+            "domains": [
+              "todo"
+            ],
+            "default": "todo.reminders"
+          },
+          {
+            "key": "label",
+            "type": "text",
+            "name": "Display name",
+            "default": "Reminders"
+          },
+          {
+            "key": "list_icon",
+            "type": "icon",
+            "name": "Icon",
+            "default": "mdi:clipboard-check-outline"
+          },
+          {
+            "key": "accent",
+            "type": "color",
+            "name": "Accent color",
+            "default": "#648FC1"
+          },
+          {
+            "key": "max_items",
+            "type": "number",
+            "name": "Maximum visible items",
+            "min": 2,
+            "max": 10,
+            "step": 1,
+            "default": 4
+          },
+          {
+            "key": "show_completed",
+            "type": "switch",
+            "name": "Show completed items",
+            "default": false
+          },
+          {
+            "key": "show_count",
+            "type": "switch",
+            "name": "Show remaining count",
+            "default": true
+          }
+        ],
         "popup": {
-          "template": "cards/reminders-detail.json",
-          "name": "Reminders",
-          "icon": "mdi:clipboard-check-outline"
+          "template": "cards/todo-detail.json",
+          "name": "To-do list",
+          "icon": "mdi:clipboard-list-outline"
         }
       }
     ]
