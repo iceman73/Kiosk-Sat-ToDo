@@ -9,7 +9,8 @@ A native Kiosk Satellite dashboard plugin for Home Assistant to-do lists, mainta
 - Select a Home Assistant `todo` entity directly in each dashboard card.
 - Customize title, icon, accent color, visible item count and completed-item visibility.
 - Mark items complete and restore completed items using their unique IDs.
-- Open the card's details popup for more items.
+- Show optional due dates and due times when provided by Home Assistant.
+- Tap the card header or Open / undo to open a scrollable details popup; tap individual items to complete or restore them.
 - Synchronize changes from Home Assistant through live subscriptions.
 
 ## Requirements
@@ -22,7 +23,7 @@ A native Kiosk Satellite dashboard plugin for Home Assistant to-do lists, mainta
 
 1. Open [GitHub Actions](https://github.com/iceman73/Kiosk-Sat-ToDo/actions/workflows/build.yml) and select a successful build.
 2. Download the `installable-direct-todo` artifact (GitHub sign-in may be required).
-3. Extract the artifact and upload the inner `direct-todo-1.2.0.zip` in Kiosk Satellite Plugin Manager's Developer Tools.
+3. Extract the artifact and upload the inner `direct-todo-1.3.0.zip` in Kiosk Satellite Plugin Manager's Developer Tools.
 4. Enable **Direct To-do**.
 5. Edit a native dashboard, add **To-do List (Direct)** and select the desired entity. Repeat for any other list.
 
@@ -37,10 +38,15 @@ A native Kiosk Satellite dashboard plugin for Home Assistant to-do lists, mainta
 | Maximum visible items | 2–10 |
 | Show completed items | Optional completed-item rows |
 | Show remaining count | Toggle pending-item count |
+| Show due dates | Show dates or date/time when provided by the integration |
 
 ## Current limitations
 
 The plugin discovers up to seven alphabetically ordered to-do entities automatically using a Home Assistant template subscription, then subscribes directly to their items. The card shows up to ten pending and five completed items. Use Home Assistant or Assist to add items or manage larger lists. Resize fixed-height cards as needed. Successful compilation does not establish device compatibility; live synchronization and touch interactions require runtime testing.
+
+## Updating from v1.2
+
+Install v1.3 over v1.2; the plugin ID and card key are unchanged. The details popup scrolls when its contents exceed the screen height. The existing data limits remain in place.
 
 ## Migration from earlier versions
 

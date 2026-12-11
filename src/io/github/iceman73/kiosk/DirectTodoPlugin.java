@@ -52,7 +52,10 @@ public final class DirectTodoPlugin implements KioskPlugin {
      if(!(uid instanceof String)||((String)uid).isEmpty()||((String)uid).length()>256||!(summary instanceof String))continue;
      if(!"completed".equals(state)&&!"needs_action".equals(state))continue;
      String title=(String)summary;if(title.length()>80)title=title.substring(0,79)+"…";
-     Map<String,Object> item=map("uid",uid,"summary",title);
+     Object rawDue=r.get("due");
+     String due=rawDue instanceof String?(String)rawDue:"";
+     if(due.length()>40||!due.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}([T ][0-9:.+Z-]+)?"))due="";
+     Map<String,Object> item=map("uid",uid,"summary",title,"due",due);
      if("completed".equals(state)){cc++;if(c.size()<5)c.add(item);}else{pc++;if(p.size()<10)p.add(item);}
    }
    lists.put(id,map("ready",true,"message","Live","pending_count",pc,"completed_count",cc,"pending",p,"completed",c));publish();

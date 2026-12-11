@@ -69,12 +69,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].pending[0].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.text",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].pending[0].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.text",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].pending[0].due.length == 10 ? data.lists[config.entity].pending[0].due : (date(data.lists[config.entity].pending[0].due) + ' ' + time(data.lists[config.entity].pending[0].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].pending[0].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
@@ -108,12 +122,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].pending[1].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.text",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].pending[1].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.text",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].pending[1].due.length == 10 ? data.lists[config.entity].pending[1].due : (date(data.lists[config.entity].pending[1].due) + ' ' + time(data.lists[config.entity].pending[1].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].pending[1].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
@@ -147,12 +175,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].pending[2].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.text",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].pending[2].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.text",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].pending[2].due.length == 10 ? data.lists[config.entity].pending[2].due : (date(data.lists[config.entity].pending[2].due) + ' ' + time(data.lists[config.entity].pending[2].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].pending[2].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
@@ -186,12 +228,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].pending[3].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.text",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].pending[3].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.text",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].pending[3].due.length == 10 ? data.lists[config.entity].pending[3].due : (date(data.lists[config.entity].pending[3].due) + ' ' + time(data.lists[config.entity].pending[3].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].pending[3].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
@@ -225,12 +281,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].pending[4].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.text",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].pending[4].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.text",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].pending[4].due.length == 10 ? data.lists[config.entity].pending[4].due : (date(data.lists[config.entity].pending[4].due) + ' ' + time(data.lists[config.entity].pending[4].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].pending[4].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
@@ -264,12 +334,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].pending[5].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.text",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].pending[5].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.text",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].pending[5].due.length == 10 ? data.lists[config.entity].pending[5].due : (date(data.lists[config.entity].pending[5].due) + ' ' + time(data.lists[config.entity].pending[5].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].pending[5].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
@@ -303,12 +387,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].pending[6].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.text",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].pending[6].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.text",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].pending[6].due.length == 10 ? data.lists[config.entity].pending[6].due : (date(data.lists[config.entity].pending[6].due) + ' ' + time(data.lists[config.entity].pending[6].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].pending[6].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
@@ -342,12 +440,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].pending[7].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.text",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].pending[7].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.text",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].pending[7].due.length == 10 ? data.lists[config.entity].pending[7].due : (date(data.lists[config.entity].pending[7].due) + ' ' + time(data.lists[config.entity].pending[7].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].pending[7].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
@@ -381,12 +493,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].pending[8].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.text",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].pending[8].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.text",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].pending[8].due.length == 10 ? data.lists[config.entity].pending[8].due : (date(data.lists[config.entity].pending[8].due) + ' ' + time(data.lists[config.entity].pending[8].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].pending[8].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
@@ -420,12 +546,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].pending[9].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.text",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].pending[9].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.text",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].pending[9].due.length == 10 ? data.lists[config.entity].pending[9].due : (date(data.lists[config.entity].pending[9].due) + ' ' + time(data.lists[config.entity].pending[9].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].pending[9].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
@@ -473,12 +613,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].completed[0].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.muted",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].completed[0].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.muted",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].completed[0].due.length == 10 ? data.lists[config.entity].completed[0].due : (date(data.lists[config.entity].completed[0].due) + ' ' + time(data.lists[config.entity].completed[0].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].completed[0].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
@@ -512,12 +666,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].completed[1].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.muted",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].completed[1].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.muted",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].completed[1].due.length == 10 ? data.lists[config.entity].completed[1].due : (date(data.lists[config.entity].completed[1].due) + ' ' + time(data.lists[config.entity].completed[1].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].completed[1].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
@@ -551,12 +719,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].completed[2].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.muted",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].completed[2].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.muted",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].completed[2].due.length == 10 ? data.lists[config.entity].completed[2].due : (date(data.lists[config.entity].completed[2].due) + ' ' + time(data.lists[config.entity].completed[2].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].completed[2].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
@@ -590,12 +772,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].completed[3].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.muted",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].completed[3].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.muted",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].completed[3].due.length == 10 ? data.lists[config.entity].completed[3].due : (date(data.lists[config.entity].completed[3].due) + ' ' + time(data.lists[config.entity].completed[3].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].completed[3].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
@@ -629,12 +825,26 @@
             "size": 21
           },
           {
-            "type": "text",
-            "text": "=data.lists[config.entity].completed[4].summary ?? \"\"",
-            "size": 16,
+            "type": "column",
             "flex": 1,
-            "color": "skin.muted",
-            "max_lines": 1
+            "gap": 2,
+            "align": "stretch",
+            "children": [
+              {
+                "type": "text",
+                "text": "=data.lists[config.entity].completed[4].summary ?? \"\"",
+                "size": 16,
+                "color": "skin.muted",
+                "max_lines": 3
+              },
+              {
+                "type": "text",
+                "text": "='Due ' + (data.lists[config.entity].completed[4].due.length == 10 ? data.lists[config.entity].completed[4].due : (date(data.lists[config.entity].completed[4].due) + ' ' + time(data.lists[config.entity].completed[4].due)))",
+                "size": 12,
+                "color": "skin.muted",
+                "visible": "=config.show_due != false && (data.lists[config.entity].completed[4].due ?? '') != ''"
+              }
+            ]
           }
         ]
       },
