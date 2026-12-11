@@ -21,11 +21,19 @@ A native Kiosk Satellite dashboard plugin for Home Assistant to-do lists, mainta
 
 ## Installation
 
-1. Open [GitHub Actions](https://github.com/iceman73/Kiosk-Sat-ToDo/actions/workflows/build.yml) and select a successful build.
-2. Download the `installable-direct-todo` artifact (GitHub sign-in may be required).
-3. Extract the artifact and upload the inner `direct-todo-1.3.0.zip` in Kiosk Satellite Plugin Manager's Developer Tools.
-4. Enable **Direct To-do**.
-5. Edit a native dashboard, add **To-do List (Direct)** and select the desired entity. Repeat for any other list.
+[![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=iceman73/Kiosk-Sat-ToDo)
+
+Or open Kiosk Satellite **Plugin Manager > Add plugin**, paste the repository URL below, choose **Preview**, review the plugin, and select **Trust and install**.
+
+```
+https://github.com/iceman73/Kiosk-Sat-ToDo
+```
+
+Enable **Direct To-do**, then edit a native dashboard, add **To-do List (Direct)** and select the desired entity. Repeat for other lists.
+
+The [latest stable release](https://github.com/iceman73/Kiosk-Sat-ToDo/releases/latest) includes the GitHub Actions-built plugin ZIP, manifest and SHA-256 checksum. Repository installs can be updated from the installed plugin entry. If switching from a developer ZIP installation, uninstall that copy first if the app reports a source conflict; record your settings before uninstalling.
+
+For developer testing only, download the CI artifact and install the inner ZIP through Developer Tools.
 
 ## Card settings
 
@@ -54,7 +62,7 @@ Version 1.2 changes the plugin ID to `direct-todo` and removes household-specifi
 
 ## Development
 
-Builds run automatically on pushes to main and pull requests targeting main. Manual dispatch is also available. For a local build, install Python, Git, JDK 17 and Android SDK platform/build tools, then run:
+CI builds run automatically on pushes to main and pull requests targeting main. The Release plugin workflow publishes the manifest, ZIP and checksum using the GitHub Actions token. For subsequent releases, bump the manifest version and run Release plugin on main, or publish a new release tag. Existing releases are not overwritten from main. Manual dispatch on an existing tag can retry release asset upload. For a local build, install Python, Git, JDK 17 and Android SDK platform/build tools, then run:
 
 ```sh
 python3 build.py

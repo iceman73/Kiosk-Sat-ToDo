@@ -1,0 +1,78 @@
+name: Release plugin
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release.yml'
+permissions:
+  contents: write
+concurrency:
+  group: plugin-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.event_name != 'release' || (!github.event.release.prerelease && !github.event.release.draft)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Determine release version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(python3 -c 'import json; print(json.load(open("kiosk-satellite-plugin.json"))["version"])')
+          tag="v$version"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag="$GITHUB_REF_NAME"
+            version="${tag#v}"
+            gh release view "$tag" >/dev/null
+          elif gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; refusing to overwrite from a branch."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v5
+        if: steps.version.outputs.skip != 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        if: steps.version.outputs.skip != 'true'
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Build release
+        if: steps.version.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: python3 build.py --android-platform 35 --version "$VERSION"
+      - name: Validate package and publish release
+        if: steps.version.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum -c "direct-todo-$VERSION.zip.sha256")
+          python3 - <<'PY'
+          import json, zipfile, pathlib, io, os
+          root=pathlib.Path('dist')
+          manifest=(root/'kiosk-satellite-plugin.json').read_bytes()
+          with zipfile.ZipFile(root/('direct-todo-'+os.environ['VERSION']+'.zip')) as z:
+              assert z.testzip() is None
+              assert json.loads(z.read('kiosk-satellite-plugin.json')) == json.loads(manifest)
+              with zipfile.ZipFile(io.BytesIO(z.read('plugin.jar'))) as jar:
+                  assert jar.read('classes.dex').startswith(b'dex\n')
+          PY
+          if [ "$GITHUB_REF_TYPE" != tag ]; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "Direct To-do $VERSION" --generate-notes --draft
+          fi
+          gh release upload "$TAG" "dist/direct-todo-$VERSION.zip" "dist/direct-todo-$VERSION.zip.sha256" dist/kiosk-satellite-plugin.json --clobber
+          gh release edit "$TAG" --draft=false --latest
